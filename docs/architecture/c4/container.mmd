@@ -1,0 +1,9 @@
+flowchart LR
+ U[Браузер] -->|HTTPS| F[Vue 3 · M15]
+ F -->|REST JSON| A[FastAPI · M07]
+ A -->|SQL asyncpg| D[(PostgreSQL 16 · M09)]
+ A -->|AMQP AccessRecorded| Q[(RabbitMQ 3.13 · M12)]
+ A -->|RESP: cache aside| C[(Valkey 8 · M12)]
+ Q -->|AMQP AccessRecorded| W[Python worker · M12]
+ W -->|RESP: lease/invalidate| C
+ W -->|SMTP| M[Mailpit · M12]

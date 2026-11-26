@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant F as Vue
+ participant A as FastAPI
+ participant D as PostgreSQL
+ participant Q as RabbitMQ
+ F->>A: POST /v1/events + Idempotency-Key
+ A->>D: begin; lock code; find previous request
+ alt same key different body (AC-02.6)
+ A-->>F: 422 problem
+ else blocked or duplicate entry (AC-02.2, AC-04.1)
+ A->>D: persist denied event; commit
+ A-->>F: 201 allowed=false
+ else valid pass (AC-02.1)
+ A->>D: persist event + presence; commit
+ A->>Q: AccessRecorded (best effort)
+ A-->>F: 201 allowed=true
+ end

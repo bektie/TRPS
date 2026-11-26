@@ -1,0 +1,35 @@
+erDiagram
+ CREDENTIAL ||--o| PRESENCE : tracks
+ CREDENTIAL o|--o{ ACCESS_EVENT : identifies
+ ACCESS_EVENT ||--o| IDEMPOTENCY : records
+ CREDENTIAL {
+ uuid id PK
+ string code UK
+ string name
+ boolean blocked
+ timestamptz valid_from
+ timestamptz valid_until
+ timestamptz created_at
+ }
+ PRESENCE {
+ uuid id PK
+ string code FK
+ boolean inside
+ timestamptz created_at
+ }
+ ACCESS_EVENT {
+ uuid id PK
+ string code
+ string credential_code FK
+ string direction
+ boolean allowed
+ string reason
+ timestamptz created_at
+ }
+ IDEMPOTENCY {
+ uuid id PK
+ string key UK
+ string payload
+ uuid event_id FK
+ timestamptz created_at
+ }
